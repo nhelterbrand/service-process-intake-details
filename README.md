@@ -2,6 +2,8 @@
 
 A Lightning web component for Case record pages. It shows submitted Service Process Studio answers in their original groups and order. Admins can keep answers read-only or allow agents to edit eligible answers.
 
+![Service Process Intake Details showing the Equipment Details group with its saved answers and an Edit button](docs/images/service-process-intake-details.jpg)
+
 ## Prerequisites
 
 - A Salesforce org that supports API 68.0 with Service Process Studio enabled and a process that creates Cases linked to Service Catalog Requests.
@@ -26,9 +28,11 @@ The manifest deploys the LWC, Apex controller and tests, two permission sets, an
 
 ## Configure a Case page
 
-1. In Setup, assign **Service Process Intake Viewer** to users who should see the component. Also assign **Service Process Intake Editor** to users who should edit answers. Users still need the relevant native Salesforce access.
+1. In Setup, assign **Service Process Intake Viewer** to users who should see the component. For agents who should edit answers, assign **Service Process Intake Editor** in addition to Viewer.
 2. In Lightning App Builder, open a Case record page and add **Service Process Intake Details**. Set the properties below, then save and activate the page for the appropriate users.
 3. Open a Case created by a configured Studio process. Compare groups and values with standard Case Details. For an editable placement, verify that an authorized user can save an eligible answer and see it after reloading.
+
+**Editing requires both the user permissions and the page configuration.** The agent needs both permission sets and the relevant Salesforce record and field access. On that Case FlexiPage, set **Edit mode** to **Allow updates** or **Allow updates in selected statuses**. In selected-status mode, the current Case status must be on the configured list. A page configured as **Read only** stays read-only for agents with both sets.
 
 | Property | Behavior |
 | --- | --- |
