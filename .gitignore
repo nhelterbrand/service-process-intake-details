@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.env.*
+.sf/
+.sfdx/
+coverage/
+node_modules/

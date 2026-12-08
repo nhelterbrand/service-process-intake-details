@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>ServiceProcessIntakeController</members>
+        <members>ServiceProcessIntakeControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Edit_Service_Process_Intake</members>
+        <members>View_Extended_Service_Process_Intake</members>
+        <name>CustomPermission</name>
+    </types>
+    <types>
+        <members>serviceProcessIntakeDetails</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Service_Process_Intake_Editor</members>
+        <members>Service_Process_Intake_Viewer</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>68.0</version>
+</Package>

@@ -1,0 +1,146 @@
+<template>
+  <lightning-card title={headerText}>
+    <lightning-button
+      lwc:if={showEdit}
+      slot="actions"
+      label="Edit"
+      onclick={handleEdit}
+      disabled={busy}
+    ></lightning-button>
+    <div class="slds-is-relative slds-p-horizontal_medium">
+      <lightning-spinner
+        lwc:if={busy}
+        alternative-text="Working with intake details"
+        size="small"
+      ></lightning-spinner>
+      <p
+        lwc:if={error}
+        class="slds-text-color_error slds-p-bottom_small"
+        role="alert"
+      >
+        {error}
+      </p>
+      <p lwc:if={message} class="slds-p-bottom_small">{message}</p>
+      <p lwc:if={lockReason} class="slds-text-color_weak slds-p-bottom_small">
+        {lockReason}
+      </p>
+      <lightning-accordion
+        allow-multiple-sections-open
+        active-section-name={openSections}
+        onsectiontoggle={handleToggle}
+      >
+        <template for:each={groups} for:item="group">
+          <lightning-accordion-section
+            key={group.key}
+            name={group.key}
+            label={group.label}
+          >
+            <div class="fields">
+              <template for:each={group.fields} for:item="field">
+                <div key={field.key} class="field slds-p-bottom_x-small">
+                  <template lwc:if={field.showInput}>
+                    <lightning-textarea
+                      lwc:if={field.textarea}
+                      data-input
+                      name={field.key}
+                      label={field.label}
+                      value={field.current}
+                      required={field.required}
+                      disabled={busy}
+                      onchange={handleChange}
+                    ></lightning-textarea>
+                    <lightning-combobox
+                      lwc:elseif={field.picklist}
+                      data-input
+                      name={field.key}
+                      label={field.label}
+                      value={field.current}
+                      options={field.options}
+                      required={field.required}
+                      disabled={busy}
+                      onchange={handleChange}
+                    ></lightning-combobox>
+                    <lightning-input
+                      lwc:elseif={field.checkbox}
+                      data-input
+                      name={field.key}
+                      label={field.label}
+                      type="checkbox"
+                      checked={field.checked}
+                      disabled={busy}
+                      onchange={handleChange}
+                    ></lightning-input>
+                    <lightning-input
+                      lwc:else
+                      data-input
+                      name={field.key}
+                      label={field.label}
+                      type={field.inputType}
+                      value={field.current}
+                      step={field.step}
+                      required={field.required}
+                      disabled={busy}
+                      onchange={handleChange}
+                    ></lightning-input>
+                  </template>
+                  <template lwc:else>
+                    <div class="slds-text-body_small slds-text-color_weak">
+                      {field.label}
+                    </div>
+                    <lightning-input
+                      lwc:if={field.checkbox}
+                      type="checkbox"
+                      label={field.label}
+                      variant="label-hidden"
+                      checked={field.checked}
+                      disabled
+                    ></lightning-input>
+                    <template lwc:elseif={field.value}>
+                      <lightning-formatted-date-time
+                        lwc:if={field.isDate}
+                        value={field.value}
+                        year="numeric"
+                        month="short"
+                        day="numeric"
+                        time-zone="UTC"
+                      ></lightning-formatted-date-time>
+                      <lightning-formatted-number
+                        lwc:elseif={field.isNumber}
+                        value={field.value}
+                        format-style={field.formatter}
+                        currency-code={field.currencyCode}
+                        maximum-fraction-digits="18"
+                      ></lightning-formatted-number>
+                      <lightning-formatted-text
+                        lwc:else
+                        value={field.displayValue}
+                      ></lightning-formatted-text>
+                    </template>
+                    <lightning-formatted-text
+                      lwc:else
+                      value={field.displayValue}
+                    ></lightning-formatted-text>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </lightning-accordion-section>
+        </template>
+      </lightning-accordion>
+      <div lwc:if={editing} class="slds-p-top_small slds-text-align_right">
+        <lightning-button
+          label="Cancel"
+          onclick={handleCancel}
+          disabled={busy}
+        ></lightning-button>
+        <lightning-button
+          class="slds-m-left_x-small"
+          label="Save"
+          variant="brand"
+          onclick={handleSave}
+          disabled={disableSave}
+        ></lightning-button>
+      </div>
+    </div>
+  </lightning-card>
+</template>

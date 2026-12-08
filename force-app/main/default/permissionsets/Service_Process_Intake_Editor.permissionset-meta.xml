@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Edit_Service_Process_Intake</name>
+    </customPermissions>
+    <description
+  >Adds edit entitlement to users who already have intake panel and record access.</description>
+    <label>Service Process Intake Editor</label>
+</PermissionSet>

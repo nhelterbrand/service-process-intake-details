@@ -1,0 +1,11 @@
+{
+  "name": "service-process-intake-details",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "sfdx-lwc-jest"
+  },
+  "devDependencies": {
+    "@salesforce/sfdx-lwc-jest": "7.9.0"
+  }
+}

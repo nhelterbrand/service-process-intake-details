@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>ServiceProcessIntakeController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>View_Extended_Service_Process_Intake</name>
+    </customPermissions>
+    <description
+  >Grants intake panel access and allows extended answers to be shown for accessible requests.</description>
+    <label>Service Process Intake Viewer</label>
+</PermissionSet>

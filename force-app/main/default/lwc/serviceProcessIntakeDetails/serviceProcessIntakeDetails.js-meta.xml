@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Service Process Intake Details</masterLabel>
+    <description
+  >Displays grouped answers from a Case's Service Process Studio intake.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+        name="editMode"
+        type="String"
+        label="Edit mode"
+        default="Read only"
+        datasource="Read only,Allow updates,Allow updates in selected statuses"
+      />
+            <property
+        name="editableStatuses"
+        type="String"
+        label="Editable Case statuses"
+        description="For selected-status editing, enter comma-separated Case Status API values (for example New, In Progress)."
+      />
+            <property
+        name="headerText"
+        type="String"
+        label="Header text"
+        default="Service Process Intake Details"
+        description="Heading displayed at the top of the component."
+      />
+            <property
+        name="successToastMessage"
+        type="String"
+        label="Success toast text"
+        default="Case Details successfully saved"
+        description="Text displayed when the intake changes are saved."
+      />
+            <property
+        name="errorToastMessage"
+        type="String"
+        label="Error toast text"
+        default="Case Details could not be saved"
+        description="Heading displayed when saving fails. The toast still includes the specific error when available."
+      />
+            <objects>
+                <object>Case</object>
+            </objects>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
