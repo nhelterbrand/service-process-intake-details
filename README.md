@@ -2,15 +2,21 @@
 
 A Lightning web component for Case record pages. It shows submitted Service Process Studio answers in their original groups and order. Admins can keep answers read-only or allow agents to edit eligible answers.
 
+[![Deploy to Salesforce](https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png)](https://githubsfdeploy.herokuapp.com/?owner=nhelterbrand&repo=service-process-intake-details&ref=v1.0.1)
+
 ![Service Process Intake Details showing the Equipment Details group with its saved answers and an Edit button](docs/images/service-process-intake-details.jpg)
 
 ## Prerequisites
 
 - A Salesforce org that supports API 68.0 with Service Process Studio enabled and a process that creates Cases linked to Service Catalog Requests.
-- Salesforce CLI and an authenticated target org for deployment.
+- An authenticated target org and permission to deploy metadata. The source ZIP instructions use Salesforce CLI.
 - The applicable Salesforce licenses, Studio permissions, and record and field access for each user. Users need read access to the Case, linked request, and relevant catalog definitions and attributes. Editors also need edit access to the Case and request. The included permission sets grant component-specific access.
 
-## Install from source
+## Deploy from GitHub
+
+The **Deploy to Salesforce** button opens Andy Fawcett's hosted tool with release `v1.0.1` selected. Use a sandbox with Service Process Studio configured, sign in to Salesforce, and review the selected org and metadata before deploying. The hosted deployment has yet to be verified for this release. Use the source ZIP instructions below to validate the metadata and run the Apex tests before deploying.
+
+## Install from source ZIP
 
 Download the source ZIP from GitHub Releases, extract it, and run the following commands from the directory containing `sfdx-project.json`. Replace `my-studio-org` with your target alias. Start with a sandbox that has Service Process Studio configured.
 
